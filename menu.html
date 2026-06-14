@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | FoodieExpress</title>
+    <!-- Same CSS link to keep styling consistent -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Specific Styles for Menu Page Interaction */
+        .menu-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            border: 2px solid #ff4757;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            background: white;
+            color: #ff4757;
+        }
+
+        .tab.active, .tab:hover {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* Choice Summary Box */
+        .choice-summary {
+            background: #2f3542;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            display: none; /* Hidden until item added */
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.2);
+        }
+
+        .food-image-wrap {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .price-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .food-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .food-info h3 {
+            margin-bottom: 10px;
+            color: #2f3542;
+        }
+
+        .food-info p {
+            font-size: 0.9rem;
+            color: #747d8c;
+            margin-bottom: 20px;
+        }
+
+        .add-choice-btn {
+            background: #2f3542;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-choice-btn:hover {
+            background: #ff4757;
+        }
+
+        .add-choice-btn.added {
+            background: #2ecc71;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Foodie<span>Express</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><span id="cart-badge">🛒 0</span></li>
+            </ul>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="menu-header">
+        <h1>Our Delicious Menu</h1>
+        <p>Explore a variety of cuisines prepared by top chefs</p>
+    </header>
+
+    <main class="container">
+        
+        <!-- Interactive Category Tabs -->
+        <div class="category-tabs">
+            <div class="tab active">All Items</div>
+            <div class="tab">Burgers</div>
+            <div class="tab">Pizza</div>
+            <div class="tab">Healthy</div>
+            <div class="tab">Desserts</div>
+        </div>
+
+        <!-- Choice Summary (Appears when you click "Add Your Choice") -->
+        <div class="choice-summary" id="choice-summary">
+            <h3>Your Choices so far:</h3>
+            <p id="choice-list">None yet</p>
+        </div>
+
+        <!-- Variety Food Grid -->
+        <div class="food-grid">
+            
+            <!-- Item 1 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" alt="Burger">
+                    <span class="price-tag">$12.99</span>
+                </div>
+                <div class="food-info">
+                    <h3>Gourmet Beef Burger</h3>
+                    <p>Double patty with extra cheese and caramelized onions.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Gourmet Beef Burger')">Add Your Choice</button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500" alt="Pizza">
+                    <span class="price-tag">$14.50</span>
+                </div>
+                <div class="food-info">
+                    <h3>Margherita Bliss</h3>
+                    <p>Authentic Italian style pizza with fresh basil.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Margherita Bliss')">Add Your Choice</button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" alt="Salad">
+                    <span class="price-tag">$10.00</span>
+                </div>
+                <div class="food-info">
+                    <h3>Tropical Green Salad</h3>
+                    <p>Organic greens mixed with mango and citrus dressing.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Tropical Green Salad')">Add Your Choice</button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=500" alt="Donut">
+                    <span class="price-tag">$6.50</span>
+                </div>
+                <div class="food-info">
+                    <h3>Glazed Fantasy</h3>
+                    <p>Freshly baked donuts with chocolate sprinkles.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Glazed Fantasy')">Add Your Choice</button>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500" alt="Taco">
+                    <span class="price-tag">$11.20</span>
+                </div>
+                <div class="food-info">
+                    <h3>Spicy Street Tacos</h3>
+                    <p>Three soft tacos with spicy chicken and lime.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Spicy Street Tacos')">Add Your Choice</button>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="food-card">
+                <div class="food-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=500" alt="Cake">
+                    <span class="price-tag">$8.00</span>
+                </div>
+                <div class="food-info">
+                    <h3>Strawberry Cream Cake</h3>
+                    <p>Light sponge cake with fresh strawberry layers.</p>
+                    <button class="add-choice-btn" onclick="addToChoice('Strawberry Cream Cake')">Add Your Choice</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Interaction Logic for "Add Your Choice"
+        let chosenItems = [];
+        const cartBadge = document.getElementById('cart-badge');
+        const choiceSummary = document.getElementById('choice-summary');
+        const choiceList = document.getElementById('choice-list');
+
+        function addToChoice(itemName) {
+            // Add to array
+            chosenItems.push(itemName);
+            
+            // Update Badge
+            cartBadge.innerText = "🛒 " + chosenItems.length;
+            
+            // Show Summary Box
+            choiceSummary.style.display = "block";
+            
+            // Update List text
+            choiceList.innerText = chosenItems.join(", ");
+
+            // Change button appearance of the one clicked
+            event.target.innerText = "Added ✓";
+            event.target.classList.add('added');
+
+            // Feedback Alert
+            console.log(itemName + " was added to your choice.");
+        }
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
+
